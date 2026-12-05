@@ -57,7 +57,8 @@ var form=$("#f");
 if(form){
  var sel=$("#p");if(sel&&/^#(1401|1509|1718)$/.test(location.hash))sel.value=location.hash.slice(1);   /* /contact/#1509 pre-selects the product */
  /* To deliver enquiries, set ENDPOINT to a form service URL (e.g. Formspree, Web3Forms) that accepts a JSON POST. */
- var ENDPOINT="";
+ var ENDPOINT="https://api.web3forms.com/submit";
+ const ACCESS_KEY="90bb6513-2c2f-4d9b-a894-8673f6d60951";
  var setErr=function(id,m){$("#e-"+id).textContent=m;return !m};
  form.addEventListener("submit",function(ev){
   ev.preventDefault();var f=ev.target,st=$("#st"),sb=$("#sb");
@@ -66,7 +67,7 @@ if(form){
   ok=setErr("t",!f.phone.value.trim()||/^[+\d][\d\s\-()]{6,}$/.test(f.phone.value.trim())?"":"Enter a valid phone number or leave it blank.")&&ok;
   ok=setErr("g",f.message.value.trim().length>=10?"":"Write a message of at least 10 characters.")&&ok;
   if(!ok){var bad=$(".err:not(:empty)");bad.previousElementSibling.focus();return}
-  var data={name:f.name.value,company:f.company.value,email:f.email.value,phone:f.phone.value,product:f.product.value,message:f.message.value};
+  var data={name:f.name.value,company:f.company.value,email:f.email.value,phone:f.phone.value,product:f.product.value,message:f.message.value,access_key:ACCESS_KEY};
   st.className="show";st.classList.remove("bad");
   if(!ENDPOINT){st.classList.add("bad");var body=encodeURIComponent("Name: "+data.name+"\nCompany: "+data.company+"\nPhone: "+data.phone+"\nProduct: "+data.product+"\n\n"+data.message);
    st.innerHTML="Online enquiry delivery is not set up yet, so your message has not been sent. <a href=\"mailto:hello@sbfrice.com?subject="+encodeURIComponent("Enquiry: "+data.product)+"&body="+body+"\">Send it by email instead</a>.";return}
