@@ -1,0 +1,29 @@
+{
+  "name": "Shri Balaji Foods",
+  "short_name": "SBFRice",
+  "description": "Experienced manufacturer of 1509 Steam Basmati Rice, alongside 1401 and 1718.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#F5F1E7",
+  "theme_color": "#263D2D",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
